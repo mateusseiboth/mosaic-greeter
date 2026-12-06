@@ -5,6 +5,9 @@ mod sessions;
 use cxx_qt_lib::{QGuiApplication, QQmlApplicationEngine, QString, QUrl};
 
 fn main() {
+    // Lets the shared Theme re-read ~/.config/mosaic/theme.ini (live accent changes).
+    // SAFETY: set before any other thread starts.
+    unsafe { std::env::set_var("QML_XHR_ALLOW_FILE_READ", "1") };
     let mut app = QGuiApplication::new();
     let mut engine = QQmlApplicationEngine::new();
 
