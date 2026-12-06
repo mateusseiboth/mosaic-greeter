@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs the greeter straight on DRM/KMS (no compositor) for greetd.
+export QT_QPA_PLATFORM=eglfs
+export QT_QPA_EGLFS_INTEGRATION=eglfs_kms
+export QT_QPA_EGLFS_ALWAYSSET_MODE=1
+# lisa: 1080x2400 panel -> 432x960 logical.
+export QT_SCALE_FACTOR="${MOSAIC_SCALE:-2.5}"
+exec /usr/local/bin/mosaic-greeter

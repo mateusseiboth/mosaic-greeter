@@ -1,0 +1,2 @@
+# /usr/lib/tmpfiles.d/mosaic-greeter.conf — remembers last user/session
+d /var/cache/mosaic-greeter 0755 greeter greeter -

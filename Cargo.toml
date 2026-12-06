@@ -1,0 +1,16 @@
+[package]
+name = "mosaic-greeter"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Part of Mosaic, a Windows Phone–style Linux phone shell"
+repository = "https://github.com/mateusseiboth/mosaic-greeter"
+
+[dependencies]
+cxx = "1.0.205"
+cxx-qt = "0.10.0"
+cxx-qt-lib = { version = "0.10.0", features = ["qt_gui", "qt_qml"] }
+greetd_ipc = { version = "0.10.3", features = ["sync-codec"] }
+
+[build-dependencies]
+cxx-qt-build = "0.10.0"
