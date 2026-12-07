@@ -95,8 +95,12 @@ fn strip_field_codes(exec: &str) -> String {
 
 impl Session {
     /// Command and environment handed to greetd's `start_session`.
+    ///
+    /// The Exec line goes as plain words: with `source_profile` greetd joins
+    /// the command with spaces and runs it through `sh -c` itself, so wrapping
+    /// it in another `sh -c` would lose everything after the first word.
     pub fn command(&self) -> (Vec<String>, Vec<String>) {
-        let cmd = vec!["/bin/sh".into(), "-c".into(), format!("exec {}", self.exec)];
+        let cmd: Vec<String> = self.exec.split_whitespace().map(String::from).collect();
         let mut env = vec![
             "XDG_SESSION_TYPE=wayland".to_string(),
             format!("XDG_SESSION_DESKTOP={}", self.id),
