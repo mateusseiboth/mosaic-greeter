@@ -28,6 +28,9 @@ Window {
         opacity: Math.min(1, -lock.y / (win.height * 0.6))
 
         function clearPin() { pinField.text = "" }
+
+        // The window colour, also for grabToImage() (it leaves the window out).
+        Rectangle { anchors.fill: parent; color: Theme.background }
         function shake() { shakeAnim.restart() }
         function submit() {
             if (pinField.text.length === 0 || greeter.busy) return
@@ -87,7 +90,7 @@ Window {
                     Text {
                         anchors.centerIn: parent
                         text: (greeter.users[greeter.userIndex] || "?").charAt(0).toUpperCase()
-                        color: Theme.foreground
+                        color: "#ffffff"
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontLarge
                         font.weight: Font.Light
